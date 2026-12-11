@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop stylish shoes for men, women and kids at StepStyle Shoes. Discover sports, casual and formal footwear.">
+  <meta name="keywords" content="shoes, sneakers, sports shoes, casual shoes, formal shoes, StepStyle">
+  <meta name="author" content="StepStyle Shoes">
+  <title>StepStyle Shoes | Premium Footwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root{--black:#111;--dark:#242424;--grey:#666;--soft:#e5e5e5;--light:#f6f6f6;--white:#fff;--red:#c0392b;--gold:#f1c40f;--shadow:0 8px 24px rgba(0,0,0,.08);--radius:18px}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:Inter,Arial,sans-serif;color:var(--black);background:var(--white);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+    a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}
+    .topbar{background:var(--black);color:white;text-align:center;padding:8px 12px;font-size:.78rem;letter-spacing:.5px}
+    header{position:sticky;top:0;z-index:20;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.06);padding:14px 5%;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .logo{font-size:1.7rem;font-weight:800;letter-spacing:-1px}.logo span{font-weight:400;color:#777}
+    .nav{display:flex;align-items:center;gap:17px;list-style:none;flex-wrap:wrap}.nav a{font-size:.9rem;font-weight:600;padding:7px 0;border-bottom:2px solid transparent}.nav a:hover,.nav a.active{border-color:#111}
+    .header-actions{display:flex;gap:18px;align-items:center}.icon-link{position:relative;font-size:1.15rem}.count{position:absolute;top:-10px;right:-12px;background:#111;color:#fff;border-radius:50%;font-size:.65rem;min-width:18px;text-align:center;padding:1px 4px}
+    main{width:100%;max-width:1400px;margin:auto;padding:30px 5%;flex:1}
+    .hero{background:var(--light);border-radius:28px;padding:55px 6%;display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:45px}
+    .hero-copy{max-width:560px}.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:.75rem;font-weight:700;color:#777}.hero h1{font-size:clamp(2.3rem,5vw,4rem);line-height:1.12;letter-spacing:-2px;margin:12px 0}.hero p{color:#666;max-width:440px;margin-bottom:25px}
+    .hero-art{width:230px;height:230px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:7rem;box-shadow:var(--shadow);transform:rotate(-12deg);margin:auto}
+    .btn{border:0;border-radius:40px;padding:12px 23px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+    .btn-dark{background:#111;color:#fff}.btn-dark:hover{background:#444;transform:translateY(-2px)}.btn-light{background:#fff;border:1px solid #111;color:#111}.btn-light:hover{background:#111;color:#fff}
+    .section-heading{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:32px 0 18px}.section-heading h2{font-size:1.8rem;letter-spacing:-.7px}.muted{color:#777}
+    .filter-panel{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;background:var(--light);padding:16px;border-radius:18px;margin:18px 0 24px}
+    .searchbox{display:flex;align-items:center;gap:8px;background:#fff;border-radius:30px;padding:5px 8px 5px 15px;flex:1;min-width:220px;max-width:420px}.searchbox input{border:0;outline:0;flex:1;min-width:0;padding:8px}
+    .searchbox button{width:38px;height:38px;border:0;border-radius:50%;background:#111;color:#fff}
+    .tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid #ddd;background:#fff;border-radius:30px;padding:8px 15px;font-size:.85rem}.tab.active,.tab:hover{background:#111;color:#fff;border-color:#111}
+    .product-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+    .product-card{border:1px solid var(--soft);border-radius:var(--radius);overflow:hidden;position:relative;transition:.25s;background:#fff;display:flex;flex-direction:column}.product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .product-art{height:190px;background:var(--light);display:grid;place-items:center;font-size:5rem;color:#222;cursor:pointer}
+    .sale-tag{position:absolute;top:12px;left:12px;background:var(--red);color:#fff;border-radius:20px;padding:4px 10px;font-size:.72rem;font-weight:700}
+    .wish{position:absolute;right:12px;top:12px;border:0;background:#fff;width:36px;height:36px;border-radius:50%;box-shadow:0 2px 8px #0001;color:#555}.wish.active{color:var(--red)}
+    .product-info{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}.category{font-size:.7rem;color:#888;text-transform:uppercase;letter-spacing:1px;font-weight:700}.product-name{font-weight:700;font-size:1.03rem}.price-line{display:flex;align-items:center;gap:9px}.price{font-size:1.15rem;font-weight:800}.old-price{text-decoration:line-through;color:#999;font-size:.88rem}
+    .rating{color:#d4a900;font-size:.8rem}.product-controls{display:flex;gap:8px;margin-top:10px}.size-select{border:1px solid #ddd;border-radius:25px;padding:8px;max-width:90px;background:#fff}.add-btn{flex:1;border:0;border-radius:25px;background:#111;color:#fff;font-size:.82rem;font-weight:700;padding:9px}.add-btn:hover{background:#444}
+    .empty{padding:40px;text-align:center;color:#777;background:var(--light);border-radius:16px;grid-column:1/-1}
+    .detail-layout{display:grid;grid-template-columns:minmax(280px,1fr) minmax(280px,1fr);gap:45px;align-items:center}.detail-art{min-height:390px;border-radius:25px;background:var(--light);display:grid;place-items:center;font-size:11rem}.detail-copy h1{font-size:2.4rem;line-height:1.2;margin:8px 0}.detail-copy p{color:#666;margin:18px 0}.detail-price{font-size:1.8rem;font-weight:800;margin:14px 0}.option-label{display:block;font-weight:700;margin:18px 0 8px}.option-row{display:flex;gap:9px;flex-wrap:wrap}.option-btn{border:1px solid #ddd;background:#fff;border-radius:25px;padding:9px 17px}.option-btn.selected{background:#111;color:#fff;border-color:#111}.color-dot{width:15px;height:15px;display:inline-block;border-radius:50%;border:1px solid #aaa;vertical-align:middle;margin-right:5px}
+    .cart-layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(260px,1fr);gap:28px}.cart-list,.summary{background:#fff;border:1px solid var(--soft);border-radius:18px;padding:20px}.cart-row{display:flex;align-items:center;gap:15px;padding:15px 0;border-bottom:1px solid var(--soft)}.cart-row:last-child{border-bottom:0}.cart-thumb{width:75px;height:75px;background:var(--light);border-radius:12px;display:grid;place-items:center;font-size:2.3rem;flex-shrink:0}.cart-details{flex:1}.cart-details strong{display:block}.cart-meta{font-size:.82rem;color:#777}.quantity{display:flex;align-items:center;gap:8px;margin-top:7px}.quantity button{border:1px solid #ddd;background:#fff;border-radius:50%;width:27px;height:27px}.remove{border:0;background:none;color:var(--red);padding:8px}.summary{background:var(--light);height:max-content}.summary h3{margin-bottom:15px}.summary-line{display:flex;justify-content:space-between;margin:12px 0}.summary-total{border-top:1px solid #ddd;padding-top:15px;font-size:1.2rem;font-weight:800}.full{width:100%;margin-top:15px}
+    .info-page{max-width:850px;margin:30px auto;text-align:center}.info-page h1{font-size:2.5rem;margin-bottom:15px}.info-page p{color:#666}.info-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px;margin:35px 0}.info-card{background:var(--light);border-radius:18px;padding:25px}.info-card i{font-size:2rem;margin-bottom:12px}.contact-form{max-width:550px;margin:25px auto;display:grid;gap:12px;text-align:left}.contact-form input,.contact-form textarea{width:100%;border:1px solid #ddd;border-radius:10px;padding:12px}
+    footer{background:#111;color:#fff;text-align:center;padding:28px 15px;margin-top:45px;font-size:.88rem}footer p+p{color:#bbb;font-size:.78rem;margin-top:5px}
+    .notice{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:12px 20px;border-radius:30px;z-index:50;box-shadow:var(--shadow);display:none}
+    @media(max-width:850px){header{justify-content:center}.nav{justify-content:center}.detail-layout,.cart-layout{grid-template-columns:1fr}.detail-art{min-height:280px;font-size:8rem}}
+    @media(max-width:560px){main{padding:22px 4%}.topbar{font-size:.68rem}.hero{padding:35px 22px;text-align:center}.hero-copy{margin:auto}.hero-art{width:160px;height:160px;font-size:5rem}.section-heading h2{font-size:1.45rem}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product-art{height:140px;font-size:3.6rem}.product-info{padding:11px}.product-name{font-size:.9rem}.product-controls{flex-direction:column}.size-select{max-width:none}.add-btn{padding:9px 5px}.cart-row{gap:9px}.cart-thumb{width:58px;height:58px;font-size:1.8rem}}
+  </style>
+</head>
+<body>
+  <div class="topbar">FREE SHIPPING ON ORDERS OVER ₹2,999 &nbsp; | &nbsp; EASY 30-DAY RETURNS</div>
+  <header>
+    <a href="#" class="logo" data-page="home">STEP<span>STYLE</span></a>
+    <nav aria-label="Main navigation">
+      <ul class="nav" id="nav">
+        <li><a href="#" data-page="home" class="active">Home</a></li>
+        <li><a href="#" data-page="men">Men</a></li>
+        <li><a href="#" data-page="women">Women</a></li>
+        <li><a href="#" data-page="kids">Kids</a></li>
+        <li><a href="#" data-page="sports">Sports</a></li>
+        <li><a href="#" data-page="casual">Casual</a></li>
+        <li><a href="#" data-page="formal">Formal</a></li>
+        <li><a href="#" data-page="wishlist">Wishlist</a></li>
+        <li><a href="#" data-page="cart">Cart</a></li>
+        <li><a href="#" data-page="about">About</a></li>
+        <li><a href="#" data-page="contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="icon-link" href="#" data-page="wishlist" aria-label="Wishlist"><i class="fa-regular fa-heart"></i></a>
+      <a class="icon-link" href="#" data-page="cart" aria-label="Shopping cart"><i class="fa-solid fa-bag-shopping"></i><span class="count" id="cartCount">0</span></a>
+    </div>
+  </header>
+
+  <main id="app"></main>
+  <footer>
+    <p>© 2026 StepStyle Shoes — Find your perfect step.</p>
+    <p>Demo shopping website created with HTML, CSS and JavaScript.</p>
+  </footer>
+  <div class="notice" id="notice" role="status" aria-live="polite"></div>
+
+  <script>
+  (() => {
+    "use strict";
+
+    const products = [
+      {id:1,name:"AeroGlide Black",category:"men",price:2499,oldPrice:3199,discount:22,icon:"fa-shoe-prints",sizes:[7,8,9,10,11],colors:[["Jet Black","#111111"],["Slate Grey","#6b7280"],["Pure White","#f5f5f5"]],description:"A lightweight everyday sneaker with a breathable upper, cushioned sole and a clean modern design."},
+      {id:2,name:"CloudStep Runner",category:"sports",price:1999,oldPrice:2699,discount:26,icon:"fa-person-running",sizes:[6,7,8,9,10],colors:[["Graphite","#333333"],["Cloud White","#f3f4f6"],["Cobalt","#2563eb"]],description:"A comfortable running shoe designed with breathable mesh and a soft, shock-absorbing sole."},
+      {id:3,name:"Velvet Luxe Heel",category:"women",price:2899,oldPrice:3799,discount:24,icon:"fa-shoe-prints",sizes:[5,6,7,8,9],colors:[["Midnight Black","#111111"],["Burgundy","#7f1d1d"],["Champagne","#d6c7b2"]],description:"An elegant heel with a refined shape and cushioned footbed for parties and special occasions."},
+      {id:4,name:"Urban Trek Casual",category:"casual",price:1799,oldPrice:2299,discount:22,icon:"fa-hiking",sizes:[7,8,9,10,11],colors:[["Charcoal","#374151"],["Sand","#d1c7b7"],["Olive","#4b5320"]],description:"A versatile casual shoe with a comfortable padded collar and durable grip for everyday use."},
+      {id:5,name:"MiniStride Kids",category:"kids",price:999,oldPrice:1399,discount:29,icon:"fa-child",sizes:[1,2,3,4,5],colors:[["Black / White","#111111"],["Sky Blue","#3b82f6"],["Crimson","#dc2626"]],description:"A flexible and comfortable shoe for active kids, with a soft lining and supportive fit."},
+      {id:6,name:"Oxford Classic",category:"formal",price:3499,oldPrice:4199,discount:17,icon:"fa-shoe-prints",sizes:[8,9,10,11],colors:[["Obsidian Black","#111111"],["Espresso","#4a2c18"]],description:"A timeless formal Oxford shoe with a polished finish, smart shape and comfortable inner lining."},
+      {id:7,name:"Stiletto Noir",category:"women",price:2699,oldPrice:3399,discount:21,icon:"fa-shoe-prints",sizes:[5,6,7,8],colors:[["Noir Black","#111111"],["Silver","#cbd5e1"],["Ruby","#b91c1c"]],description:"A sleek pointed-toe heel that adds a classic finish to formal and evening outfits."},
+      {id:8,name:"TrailBlazer Sport",category:"sports",price:2299,oldPrice:2999,discount:23,icon:"fa-person-running",sizes:[7,8,9,10,11,12],colors:[["Stealth Black","#18181b"],["Stone Grey","#9ca3af"],["Forest","#166534"]],description:"A sturdy athletic shoe with reliable traction for outdoor activities and training."},
+      {id:9,name:"Suede Chelsea Boot",category:"casual",price:2799,oldPrice:3499,discount:20,icon:"fa-boot",sizes:[7,8,9,10],colors:[["Taupe","#8b7d6b"],["Black Suede","#1f2937"],["Chestnut","#7c3f1d"]],description:"A smart pull-on boot with elastic side panels and a comfortable everyday fit."},
+      {id:10,name:"Glitter Flats Kids",category:"kids",price:899,oldPrice:1199,discount:25,icon:"fa-star",sizes:[10,11,12,13,1],colors:[["Silver Sparkle","#d1d5db"],["Rose Pink","#f472b6"],["Pearl White","#f9fafb"]],description:"Lightweight party flats for kids with a soft footbed and a secure strap."},
+      {id:11,name:"Derby Brown",category:"formal",price:3199,oldPrice:3999,discount:20,icon:"fa-shoe-prints",sizes:[8,9,10,11],colors:[["Cognac Brown","#7c3f1d"],["Dark Walnut","#3e2723"],["Black","#111111"]],description:"A classic formal Derby shoe with a smart finish and supportive insole."},
+      {id:12,name:"AirFlex Trainer",category:"sports",price:2199,oldPrice:2799,discount:21,icon:"fa-person-running",sizes:[6,7,8,9,10,11],colors:[["Black / Grey","#111111"],["Arctic White","#f3f4f6"],["Volt","#65a30d"]],description:"A versatile training shoe with flexible support for gym sessions and everyday movement."}
+    ];
+
+    const app = document.getElementById("app");
+    const cartCount = document.getElementById("cartCount");
+    const notice = document.getElementById("notice");
+    const readStore = key => { try { const value = JSON.parse(localStorage.getItem(key)); return Array.isArray(value) ? value : []; } catch { return []; } };
+    let cart = readStore("stepstyle_cart");
+    let wishlist = readStore("stepstyle_wishlist");
+    let currentPage = "home";
+    let searchTerm = "";
+    let selectedProductId = 1;
+    let detailSize = null;
+    let detailColor = null;
+    let noticeTimer;
+
+    const money = value => "₹" + Number(value).toLocaleString("en-IN");
+    const save = () => {
+      try {
+        localStorage.setItem("stepstyle_cart", JSON.stringify(cart));
+        localStorage.setItem("stepstyle_wishlist", JSON.stringify(wishlist));
+      } catch (error) { console.warn("Could not save shopping data.", error); }
+      updateCartCount();
+    };
+    function updateCartCount() {
+      cartCount.textContent = cart.reduce((total,item) => total + Number(item.quantity || 0), 0);
+    }
+    function showNotice(message) {
+      notice.textContent = message;
+      notice.style.display = "block";
+      clearTimeout(noticeTimer);
+      noticeTimer = setTimeout(() => notice.style.display = "none", 2200);
+    }
+    function productCard(product) {
+      const liked = wishlist.includes(product.id);
+      return `
+        <article class="product-card">
+          <span class="sale-tag">-${product.discount}% OFF</span>
+          <button class="wish ${liked ? "active" : ""}" data-action="wishlist" data-id="${product.id}" aria-label="Toggle ${product.name} wishlist"><i class="${liked ? "fa-solid" : "fa-regular"} fa-heart"></i></button>
+          <div class="product-art" data-action="details" data-id="${product.id}" role="button" tabindex="0" aria-label="View ${product.name}"><i class="fa-solid ${product.icon}"></i></div>
+          <div class="product-info">
+            <span class="category">${product.category}</span>
+            <button class="product-name" style="border:0;background:none;text-align:left" data-action="details" data-id="${product.id}">${product.name}</button>
+            <div class="rating" aria-label="Demo rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i> <span class="muted">Demo</span></div>
+            <div class="price-line"><span class="price">${money(product.price)}</span><span class="old-price">${money(product.oldPrice)}</span></div>
+            <div class="product-controls">
+              <select class="size-select" aria-label="Select size for ${product.name}" id="size-${product.id}">
+                ${product.sizes.map(size => `<option value="${size}">${size}</option>`).join("")}
+              </select>
+              <button class="add-btn" data-action="add" data-id="${product.id}"><i class="fa-solid fa-bag-shopping"></i> Add to cart</button>
+            </div>
+          </div>
+        </article>`;
+    }
+    function renderHome() {
+      return `
+        <section class="hero">
+          <div class="hero-copy"><span class="eyebrow">New season collection</span><h1>Step into comfort.<br>Move with style.</h1><p>Explore stylish footwear for every moment — from everyday sneakers to elegant formal shoes.</p><button class="btn btn-dark" data-page="all">Shop collection <i class="fa-solid fa-arrow-right"></i></button></div>
+          <div class="hero-art"><i class="fa-solid fa-shoe-prints"></i></div>
+        </section>
+        <div class="section-heading"><h2>Featured shoes</h2><button class="btn btn-light" data-page="all">View all</button></div>
+        <div class="product-grid">${products.slice(0,8).map(productCard).join("")}</div>
+        <div class="info-cards">
+          <div class="info-card"><i class="fa-solid fa-truck-fast"></i><h3>Quick delivery</h3><p class="muted">Convenient delivery to your doorstep.</p></div>
+          <div class="info-card"><i class="fa-solid fa-rotate-left"></i><h3>Easy returns</h3><p class="muted">Simple returns within 30 days.</p></div>
+          <div class="info-card"><i class="fa-solid fa-shield-halved"></i><h3>Secure shopping</h3><p class="muted">A safe demo shopping experience.</p></div>
+        </div>`;
+    }
+    function renderCategory(category) {
+      let filtered = category === "all" ? products : products.filter(p => p.category === category);
+      if (searchTerm.trim()) filtered = filtered.filter(p => p.name.toLowerCase().includes(searchTerm.trim().toLowerCase()));
+      const title = category === "all" ? "All shoes" : category[0].toUpperCase() + category.slice(1) + " shoes";
+      return `<div class="section-heading"><h2>${title}</h2><span class="muted">${filtered.length} products</span></div>
+        <div class="filter-panel">
+          <div class="searchbox"><input type="search" id="searchInput" placeholder="Search shoes..." value="${escapeHTML(searchTerm)}"><button id="searchButton" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button></div>
+          <div class="tabs">${["all","men","women","kids","sports","casual","formal"].map(cat => `<button class="tab ${category===cat?"active":""}" data-category="${cat}">${cat[0].toUpperCase()+cat.slice(1)}</button>`).join("")}</div>
+        </div>
+        <div class="product-grid">${filtered.length ? filtered.map(productCard).join("") : `<div class="empty"><i class="fa-solid fa-magnifying-glass"></i><h3>No shoes found</h3><p>Try another search word.</p></div>`}</div>`;
+    }
+    function escapeHTML(value) {
+      return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    }
+    function renderDetails() {
+      const product = products.find(p => p.id === selectedProductId) || products[0];
+      if (!product.sizes.includes(Number(detailSize))) detailSize = product.sizes[0];
+      if (!product.colors.some(c => c[0] === detailColor)) detailColor = product.colors[0][0];
+      return `<div class="detail-layout">
+        <div class="detail-art"><i class="fa-solid ${product.icon}"></i></div>
+        <div class="detail-copy"><span class="category">${product.category}</span><h1>${product.name}</h1><div class="rating"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-regular fa-star"></i> <span class="muted">Demo rating</span></div>
+        <div class="detail-price">${money(product.price)} <span class="old-price">${money(product.oldPrice)}</span></div><p>${product.description}</p>
+        <span class="option-label">Choose size</span><div class="option-row">${product.sizes.map(size => `<button class="option-btn ${Number(detailSize)===size?"selected":""}" data-size="${size}">${size}</button>`).join("")}</div>
+        <span class="option-label">Choose colour</span><div class="option-row">${product.colors.map(color => `<button class="option-btn ${detailColor===color[0]?"selected":""}" data-color="${escapeHTML(color[0])}"><span class="color-dot" style="background:${color[1]}"></span>${color[0]}</button>`).join("")}</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:25px"><button class="btn btn-dark" data-action="detail-add" data-id="${product.id}"><i class="fa-solid fa-bag-shopping"></i> Add to cart</button><button class="btn btn-light" data-action="wishlist" data-id="${product.id}"><i class="fa-regular fa-heart"></i> Wishlist</button></div>
+        <p class="muted" style="font-size:.82rem">Demo product page. Orders and payments are not processed.</p></div></div>`;
+    }
+    function renderCart() {
+      if (!cart.length) return `<div class="empty"><i class="fa-solid fa-bag-shopping" style="font-size:2rem"></i><h2>Your cart is empty</h2><p>Find a pair you love and add it to your cart.</p><button class="btn btn-dark" style="margin-top:18px" data-page="all">Continue shopping</button></div>`;
+      const subtotal = cart.reduce((sum,item) => sum + item.price * item.quantity, 0);
+      const shipping = subtotal >= 2999 ? 0 : 99;
+      return `<div class="section-heading"><h2>Your shopping cart</h2><span class="muted">${cart.reduce((s,i)=>s+i.quantity,0)} items</span></div>
+        <div class="cart-layout"><section class="cart-list">${cart.map(item => `<div class="cart-row">
+          <div class="cart-thumb"><i class="fa-solid ${item.icon}"></i></div><div class="cart-details"><strong>${item.name}</strong><div class="cart-meta">Size: ${item.size} · Colour: ${item.color}</div><strong>${money(item.price)}</strong>
+          <div class="quantity"><button data-action="decrease" data-id="${item.id}" aria-label="Decrease quantity">−</button><span>${item.quantity}</span><button data-action="increase" data-id="${item.id}" aria-label="Increase quantity">+</button></div></div>
+          <button class="remove" data-action="remove" data-id="${item.id}" aria-label="Remove ${item.name}"><i class="fa-solid fa-trash"></i></button>
+        </div>`).join("")}</section>
+        <aside class="summary"><h3>Order summary</h3><div class="summary-line"><span>Subtotal</span><strong>${money(subtotal)}</strong></div><div class="summary-line"><span>Delivery</span><strong>${shipping===0?"FREE":money(shipping)}</strong></div><div class="summary-line summary-total"><span>Total</span><span>${money(subtotal+shipping)}</span></div><button class="btn btn-dark full" data-action="checkout">Proceed to checkout</button><p class="muted" style="font-size:.75rem;margin-top:10px">Demo only — no real payment will be taken.</p></aside></div>`;
+    }
+    function renderWishlist() {
+      const saved = products.filter(product => wishlist.includes(product.id));
+      return `<div class="section-heading"><h2>My wishlist</h2><span class="muted">${saved.length} saved items</span></div><div class="product-grid">${saved.length?saved.map(productCard).join(""):`<div class="empty"><h3>Your wishlist is empty</h3><p>Tap the heart on a product to save it here.</p><button class="btn btn-dark" style="margin-top:15px" data-page="all">Explore shoes</button></div>`}</div>`;
+    }
+    function renderAbout() {
+      return `<section class="info-page"><span class="eyebrow">Our story</span><h1>About StepStyle</h1><p>StepStyle is a demo footwear shopping website created to show how a simple online shoe store can work. Explore different footwear categories, view product details, save favourites and manage a shopping cart.</p><div class="info-cards"><div class="info-card"><i class="fa-solid fa-shoe-prints"></i><h3>Style for everyone</h3><p>Men, women and kids collections.</p></div><div class="info-card"><i class="fa-solid fa-heart"></i><h3>Made for comfort</h3><p>Find a style for everyday moments.</p></div><div class="info-card"><i class="fa-solid fa-mobile-screen"></i><h3>Easy to explore</h3><p>Responsive design for different screens.</p></div></div></section>`;
+    }
+    function renderContact() {
+      return `<section class="info-page"><span class="eyebrow">We are here to help</span><h1>Contact us</h1><p>Have a question about this demo store? Send a message using the form below.</p><form class="contact-form" id="contactForm"><label>Your name<input required name="name" placeholder="Enter your name"></label><label>Email address<input required type="email" name="email" placeholder="Enter your email"></label><label>Message<textarea required name="message" rows="5" placeholder="Write your message"></textarea></label><button class="btn btn-dark" type="submit">Send message</button></form><p class="muted" style="font-size:.8rem">This demo form does not send data to a server.</p></section>`;
+    }
+    function render() {
+      document.querySelectorAll("#nav a").forEach(link => link.classList.toggle("active", link.dataset.page === currentPage));
+      if (currentPage === "home") app.innerHTML = renderHome();
+      else if (["men","women","kids","sports","casual","formal","all"].includes(currentPage)) app.innerHTML = renderCategory(currentPage);
+      else if (currentPage === "product") app.innerHTML = renderDetails();
+      else if (currentPage === "cart") app.innerHTML = renderCart();
+      else if (currentPage === "wishlist") app.innerHTML = renderWishlist();
+      else if (currentPage === "about") app.innerHTML = renderAbout();
+      else if (currentPage === "contact") app.innerHTML = renderContact();
+      else app.innerHTML = renderHome();
+      updateCartCount();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function goTo(page) {
+      currentPage = page;
+      render();
+    }
+    function addToCart(productId,size,color) {
+      const product = products.find(p => p.id === Number(productId));
+      if (!product) return;
+      const chosenSize = Number(size || product.sizes[0]);
+      const chosenColor = color || product.colors[0][0];
+      const existing = cart.find(item => item.id === product.id && item.size === chosenSize && item.color === chosenColor);
+      if (existing) existing.quantity += 1;
+      else cart.push({id:product.id,name:product.name,price:product.price,icon:product.icon,size:chosenSize,color:chosenColor,quantity:1});
+      save();
+      showNotice(product.name + " added to cart");
+    }
+    function toggleWishlist(productId) {
+      const id = Number(productId);
+      wishlist = wishlist.includes(id) ? wishlist.filter(item => item !== id) : [...wishlist,id];
+      save();
+      showNotice(wishlist.includes(id) ? "Added to wishlist" : "Removed from wishlist");
+      render();
+    }
+    function handleAction(action,id) {
+      const product = products.find(p => p.id === Number(id));
+      if (action === "wishlist") return toggleWishlist(id);
+      if (action === "details") {
+        selectedProductId = Number(id); detailSize = null; detailColor = null; goTo("product"); return;
+      }
+      if (action === "add" && product) {
+        const size = document.getElementById("size-" + id)?.value || product.sizes[0];
+        addToCart(id,size,product.colors[0][0]); return;
+      }
+      if (action === "detail-add" && product) { addToCart(id,detailSize,detailColor); goTo("cart"); return; }
+      if (action === "increase" || action === "decrease") {
+        const item = cart.find(row => row.id === Number(id));
+        if (item) { item.quantity += action === "increase" ? 1 : -1; if (item.quantity <= 0) cart = cart.filter(row => row !== item); save(); render(); }
+        return;
+      }
+      if (action === "remove") { cart = cart.filter(item => item.id !== Number(id)); save(); render(); showNotice("Item removed"); return; }
+      if (action === "checkout") { showNotice("Demo checkout: payment is not enabled"); }
+    }
+
+    document.addEventListener("click", event => {
+      const pageLink = event.target.closest("[data-page]");
+      if (pageLink) { event.preventDefault(); searchTerm = ""; goTo(pageLink.dataset.page); return; }
+      const category = event.target.closest("[data-category]");
+      if (category) { searchTerm = ""; goTo(category.dataset.category); return; }
+      const sizeButton = event.target.closest("[data-size]");
+      if (sizeButton) { detailSize = Number(sizeButton.dataset.size); render(); return; }
+      const colorButton = event.target.closest("[data-color]");
+      if (colorButton) { detailColor = colorButton.dataset.color; render(); return; }
+      const actionButton = event.target.closest("[data-action]");
+      if (actionButton) handleAction(actionButton.dataset.action,actionButton.dataset.id);
+      if (event.target.closest("#searchButton")) {
+        searchTerm = document.getElementById("searchInput")?.value || "";
+        render();
+      }
+    });
+    document.addEventListener("keydown", event => {
+      if ((event.key === "Enter" || event.key === " ") && event.target.matches(".product-art[role=button]")) {
+        event.preventDefault(); handleAction("details",event.target.closest(".product-card").querySelector("[data-action=details]")?.dataset.id);
+      }
+      if (event.key === "Enter" && event.target.id === "searchInput") {
+        searchTerm = event.target.value; render();
+      }
+    });
+    document.addEventListener("submit", event => {
+      if (event.target.id === "contactForm") {
+        event.preventDefault(); event.target.reset(); showNotice("Thank you! This is a demo contact form.");
+      }
+    });
+    updateCartCount();
+    render();
+  })();
+  </script>
+</body>
+</html>

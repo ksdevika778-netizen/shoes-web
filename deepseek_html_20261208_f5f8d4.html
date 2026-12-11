@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlowCare • Facewash & Skincare</title>
+    <!-- Google Fonts & Font Awesome for clean icons (only CSS/JS, no frameworks) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #fefcf8;
+            color: #1e2b2f;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        /* ----- global styles ----- */
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        h1, h2, h3 {
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        h2:after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #b8d8d0;
+            border-radius: 3px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #1e4a4a;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: 500;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.25s;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 40, 40, 0.08);
+        }
+        .btn:hover {
+            background: #0f2e2e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(0, 40, 40, 0.15);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1.5px solid #1e4a4a;
+            color: #1e4a4a;
+            box-shadow: none;
+        }
+        .btn-outline:hover {
+            background: #1e4a4a;
+            color: white;
+        }
+
+        /* ----- header / nav ----- */
+        .top-bar {
+            background: #e7f3f0;
+            padding: 10px 0;
+            font-size: 0.85rem;
+            color: #2b5e5e;
+            text-align: center;
+            letter-spacing: 0.3px;
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e4a4a;
+            letter-spacing: -0.5px;
+        }
+        .logo span {
+            color: #7ab8a8;
+            font-weight: 400;
+        }
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #2b4f4f;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #1e4a4a;
+            font-weight: 600;
+            border-bottom: 2px solid #b8d8d0;
+        }
+        .cart-icon {
+            position: relative;
+        }
+        .cart-count {
+            background: #1e4a4a;
+            color: white;
+            border-radius: 50%;
+            font-size: 0.7rem;
+            padding: 2px 6px;
+            position: absolute;
+            top: -10px;
+            right: -12px;
+        }
+
+        /* ----- search bar (home) ----- */
+        .search-section {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0 10px;
+        }
+        .search-box {
+            display: flex;
+            width: 100%;
+            max-width: 500px;
+            border: 1px solid #d0e2de;
+            border-radius: 60px;
+            background: white;
+            overflow: hidden;
+            box-shadow: 0 6px 14px rgba(0, 50, 40, 0.04);
+        }
+        .search-box input {
+            flex: 1;
+            padding: 14px 22px;
+            border: none;
+            outline: none;
+            font-size: 0.95rem;
+            background: transparent;
+        }
+        .search-box button {
+            background: #dff0ec;
+            border: none;
+            padding: 0 26px;
+            color: #1e4a4a;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .search-box button:hover {
+            background: #c8e4dd;
+        }
+
+        /* ----- hero banner ----- */
+        .hero {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            margin: 40px 0 60px;
+            background: linear-gradient(145deg, #f0faf8 0%, #e3f2ee 100%);
+            border-radius: 48px;
+            padding: 40px 48px;
+            flex-wrap: wrap;
+        }
+        .hero-content {
+            flex: 1 1 350px;
+        }
+        .hero-content h1 {
+            font-size: 2.8rem;
+            line-height: 1.2;
+            color: #123434;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: -1px;
+        }
+        .hero-content p {
+            font-size: 1.15rem;
+            color: #2e5b55;
+            margin-bottom: 32px;
+            max-width: 450px;
+        }
+        .hero-image {
+            flex: 1 1 350px;
+            border-radius: 32px;
+            background: #d4ece5;
+            min-height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: #4e8b7c;
+            box-shadow: 0 20px 30px -10px rgba(30, 74, 74, 0.2);
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200"><circle cx="100" cy="100" r="70" fill="%23b8d8d0" opacity="0.5"/><circle cx="70" cy="70" r="30" fill="%23ffffff" opacity="0.7"/><circle cx="130" cy="130" r="25" fill="%23ffffff" opacity="0.5"/></svg>');
+            background-size: cover;
+            background-blend-mode: soft-light;
+        }
+
+        /* ----- product grid & cards (home + all products) ----- */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 28px;
+            margin: 30px 0 50px;
+        }
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 18px 24px;
+            text-align: center;
+            box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s;
+            border: 1px solid #eaf1ef;
+        }
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -10px rgba(30, 74, 74, 0.15);
+        }
+        .product-img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            background: #f0f9f7;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            color: #7ab8a8;
+            margin-bottom: 16px;
+            background-size: cover;
+        }
+        .product-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .product-card .price {
+            font-weight: 700;
+            color: #1e4a4a;
+            font-size: 1.2rem;
+            margin: 8px 0 14px;
+        }
+        .btn-small {
+            background: #dff0ec;
+            border: none;
+            color: #1e4a4a;
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+        .btn-small:hover {
+            background: #b8d8d0;
+        }
+
+        /* category chips */
+        .category-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 30px 0 20px;
+        }
+        .category-chip {
+            background: white;
+            border: 1px solid #c2ddd7;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #1e4a4a;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .category-chip:hover, .category-chip.active {
+            background: #1e4a4a;
+            color: white;
+            border-color: #1e4a4a;
+        }
+
+        /* page sections (used for all pages) */
+        .page-section {
+            padding: 50px 0;
+            display: none; /* hidden by default, JS shows active */
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        /* footer */
+        .footer {
+            background: #e7f3f0;
+            padding: 48px 0 24px;
+            margin-top: 60px;
+            border-radius: 48px 48px 0 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 32px;
+            margin-bottom: 36px;
+        }
+        .footer h4 {
+            margin-bottom: 16px;
+            font-weight: 600;
+            color: #1e4a4a;
+        }
+        .footer a {
+            display: block;
+            text-decoration: none;
+            color: #2b5e5e;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        .footer a:hover {
+            color: #123434;
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid #c8e0d8;
+            font-size: 0.85rem;
+            color: #4e7a72;
+        }
+
+        /* product details specific */
+        .detail-container {
+            display: flex;
+            gap: 50px;
+            flex-wrap: wrap;
+            margin: 30px 0 50px;
+        }
+        .detail-img {
+            flex: 1 1 320px;
+            background: #e0f0ec;
+            border-radius: 40px;
+            min-height: 360px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7rem;
+            color: #5b9b8a;
+        }
+        .detail-info {
+            flex: 1 1 350px;
+        }
+        .detail-info h2 {
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+        }
+        .detail-info .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #1e4a4a;
+            margin: 16px 0 24px;
+        }
+
+        /* cart table */
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 30px 0;
+        }
+        .cart-table th {
+            text-align: left;
+            padding: 12px 8px;
+            border-bottom: 2px solid #c2ddd7;
+            color: #1e4a4a;
+        }
+        .cart-table td {
+            padding: 18px 8px;
+            border-bottom: 1px solid #d8eae5;
+        }
+        .cart-summary {
+            text-align: right;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin: 30px 0;
+        }
+
+        /* responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 30px 24px;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            .navbar {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .nav-links {
+                gap: 16px;
+                font-size: 0.9rem;
+            }
+            h2 {
+                font-size: 1.7rem;
+            }
+            .search-box input {
+                padding: 12px 16px;
+            }
+        }
+        /* blog style */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+        }
+        .blog-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 8px 18px -8px rgba(0,0,0,0.05);
+            border: 1px solid #e2efec;
+        }
+        .blog-card h3 {
+            margin-bottom: 12px;
+            color: #1e4a4a;
+        }
+        .blog-card p {
+            color: #476b65;
+            font-size: 0.95rem;
+        }
+        .sitemap-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+            gap: 20px;
+            list-style: none;
+            margin: 30px 0;
+        }
+        .sitemap-list li a {
+            display: block;
+            padding: 10px 0;
+            color: #1e4a4a;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed #c2ddd7;
+        }
+        .sitemap-list li a:hover {
+            color: #0f2e2e;
+            padding-left: 6px;
+        }
+        .policy-text {
+            background: white;
+            padding: 32px;
+            border-radius: 32px;
+            border: 1px solid #e2efec;
+            margin: 30px 0;
+        }
+        .policy-text p {
+            margin-bottom: 16px;
+            color: #2e5550;
+        }
+    </style>
+</head>
+<body>
+
+<!-- top bar -->
+<div class="top-bar">🌿 Free shipping on orders over $35 • 100% vegan & cruelty-free</div>
+
+<div class="container">
+    <!-- navigation (logo + links + cart) -->
+    <nav class="navbar">
+        <div class="logo">Glow<span>Care</span></div>
+        <div class="nav-links" id="mainNav">
+            <a href="#" data-page="home" class="active">Home</a>
+            <a href="#" data-page="about">About</a>
+            <a href="#" data-page="products">Products</a>
+            <a href="#" data-page="categories">Categories</a>
+            <a href="#" data-page="blog">Blog</a>
+            <a href="#" data-page="contact">Contact</a>
+            <a href="#" data-page="privacy">Privacy</a>
+            <a href="#" data-page="sitemap">Sitemap</a>
+            <a href="#" data-page="cart" class="cart-icon"><i class="fas fa-shopping-bag"></i><span id="cartCount" class="cart-count">0</span></a>
+        </div>
+    </nav>
+</div>
+
+<!-- ========== MAIN PAGE SECTIONS ========== -->
+<main class="container">
+
+    <!-- 1. HOME PAGE (hero + search + featured products) -->
+    <section id="home" class="page-section active">
+        <div class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search facewash, cleansers...">
+                <button id="searchBtn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Healthy Skin Starts With the Right Facewash</h1>
+                <p>Gentle, effective, and made for your glow. Discover dermatologist-approved formulas.</p>
+                <a href="#" class="btn" data-page="products">Shop Now →</a>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-leaf" style="font-size: 5rem; opacity: 0.8;"></i>
+            </div>
+        </div>
+
+        <h2>Bestsellers</h2>
+        <div class="product-grid" id="featuredProducts">
+            <!-- injected by JS -->
+        </div>
+        <div style="text-align: center; margin-top: 20px;">
+            <a href="#" class="btn btn-outline" data-page="products">View all products</a>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT US -->
+    <section id="about" class="page-section">
+        <h2>About GlowCare</h2>
+        <div style="max-width: 800px; margin: 30px 0;">
+            <p style="font-size: 1.2rem; margin-bottom: 20px;">We believe skincare should be gentle, transparent, and effective. Founded in 2025, GlowCare creates facewash and skincare essentials that respect your skin barrier and the planet.</p>
+            <p>Every formula is vegan, cruelty-free, and free from harsh sulfates. We combine clinically proven actives with soothing botanicals to give you a healthy, radiant glow — no compromise.</p>
+            <p style="margin-top: 24px;"><i class="fas fa-seedling" style="color: #1e4a4a;"></i> 100% recyclable packaging</p>
+            <p><i class="fas fa-flask"></i> Dermatologist tested</p>
+        </div>
+    </section>
+
+    <!-- 3. ALL FACEWASH PRODUCTS -->
+    <section id="products" class="page-section">
+        <h2>All Facewash</h2>
+        <div class="category-row" id="productFilters">
+            <span class="category-chip active" data-filter="all">All</span>
+            <span class="category-chip" data-filter="hydrating">Hydrating</span>
+            <span class="category-chip" data-filter="clarifying">Clarifying</span>
+            <span class="category-chip" data-filter="soothing">Soothing</span>
+        </div>
+        <div class="product-grid" id="allProductsGrid"></div>
+    </section>
+
+    <!-- 4. PRODUCT DETAILS (dynamic single view) -->
+    <section id="product-detail" class="page-section">
+        <div id="detailContent"></div>
+    </section>
+
+    <!-- 5. FACEWASH CATEGORIES -->
+    <section id="categories" class="page-section">
+        <h2>Shop by Category</h2>
+        <div class="product-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+            <div class="product-card" style="cursor: pointer;" data-category="hydrating">
+                <div class="product-img"><i class="fas fa-tint" style="font-size: 4rem;"></i></div>
+                <h3>Hydrating</h3>
+                <p style="color:#4e7a72;">For dry & dehydrated skin</p>
+            </div>
+            <div class="product-card" style="cursor: pointer;" data-category="clarifying">
+                <div class="product-img"><i class="fas fa-broom" style="font-size: 4rem;"></i></div>
+                <h3>Clarifying</h3>
+                <p style="color:#4e7a72;">For oily & acne-prone</p>
+            </div>
+            <div class="product-card" style="cursor: pointer;" data-category="soothing">
+                <div class="product-img"><i class="fas fa-leaf" style="font-size: 4rem;"></i></div>
+                <h3>Soothing</h3>
+                <p style="color:#4e7a72;">For sensitive skin</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SKINCARE TIPS & BLOG -->
+    <section id="blog" class="page-section">
+        <h2>Skincare Tips & Blog</h2>
+        <div class="blog-grid">
+            <div class="blog-card"><h3>How to double cleanse</h3><p>Start with an oil-based cleanser, then follow with a gentle water-based facewash like GlowCare Hydra Boost. Perfect for removing SPF and makeup.</p></div>
+            <div class="blog-card"><h3>5 signs you need a gentler facewash</h3><p>Tightness, redness, or flakiness after washing? Your cleanser might be too harsh. Switch to a low-pH formula.</p></div>
+            <div class="blog-card"><h3>Morning vs. night routine</h3><p>Morning: light cleanse. Night: thorough cleanse to remove impurities. Always follow with moisturizer.</p></div>
+        </div>
+    </section>
+
+    <!-- 7. CONTACT US -->
+    <section id="contact" class="page-section">
+        <h2>Contact Us</h2>
+        <div style="display: flex; gap: 40px; flex-wrap: wrap; margin: 30px 0;">
+            <div style="flex:1; min-width: 250px;">
+                <p><i class="fas fa-envelope"></i> hello@glowcare.com</p>
+                <p><i class="fas fa-phone-alt"></i> +1 (800) 555-0199</p>
+                <p><i class="fas fa-map-pin"></i> 123 Greenway Blvd, Portland, OR</p>
+            </div>
+            <div style="flex:2; min-width: 300px;">
+                <input type="text" placeholder="Your name" style="width:100%; padding:14px; margin-bottom:16px; border:1px solid #c2ddd7; border-radius: 60px; outline:none;">
+                <input type="email" placeholder="Email" style="width:100%; padding:14px; margin-bottom:16px; border:1px solid #c2ddd7; border-radius: 60px; outline:none;">
+                <textarea placeholder="Message" rows="4" style="width:100%; padding:16px; border:1px solid #c2ddd7; border-radius: 24px; outline:none;"></textarea>
+                <button class="btn" style="margin-top: 16px;">Send message</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. SHOPPING CART -->
+    <section id="cart" class="page-section">
+        <h2>Your Cart</h2>
+        <div id="cartItemsContainer"></div>
+    </section>
+
+    <!-- 9. PRIVACY POLICY -->
+    <section id="privacy" class="page-section">
+        <h2>Privacy Policy</h2>
+        <div class="policy-text">
+            <p>GlowCare respects your privacy. We collect only necessary information to process orders and improve your experience. We never sell your data.</p>
+            <p>This policy describes how we handle personal data when you visit our website. By using GlowCare, you consent to our data practices.</p>
+        </div>
+    </section>
+
+    <!-- 10. SITEMAP -->
+    <section id="sitemap" class="page-section">
+        <h2>Sitemap</h2>
+        <ul class="sitemap-list">
+            <li><a href="#" data-page="home">Home</a></li>
+            <li><a href="#" data-page="about">About Us</a></li>
+            <li><a href="#" data-page="products">All Facewash</a></li>
+            <li><a href="#" data-page="categories">Categories</a></li>
+            <li><a href="#" data-page="blog">Blog & Tips</a></li>
+            <li><a href="#" data-page="contact">Contact</a></li>
+            <li><a href="#" data-page="privacy">Privacy Policy</a></li>
+            <li><a href="#" data-page="cart">Shopping Cart</a></li>
+            <li><a href="#" data-page="sitemap">Sitemap</a></li>
+        </ul>
+    </section>
+</main>
+
+<!-- footer -->
+<footer class="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div><h4>GlowCare</h4><p style="color:#2b5e5e; font-size:0.9rem;">Healthy skin, happy you.</p></div>
+            <div><h4>Shop</h4><a href="#" data-page="products">All Facewash</a><a href="#" data-page="categories">Categories</a></div>
+            <div><h4>Support</h4><a href="#" data-page="contact">Contact</a><a href="#" data-page="privacy">Privacy</a></div>
+            <div><h4>Follow</h4><a href="#"><i class="fab fa-instagram"></i> Instagram</a><a href="#"><i class="fab fa-tiktok"></i> TikTok</a></div>
+        </div>
+        <div class="copyright">© 2025 GlowCare — all natural, all love.</div>
+    </div>
+</footer>
+
+<script>
+    (function() {
+        // ---------- PRODUCT DATA ----------
+        const products = [
+            { id: 1, name: 'Hydra Boost Facewash', category: 'hydrating', price: 24.00, desc: 'Gentle gel cleanser with hyaluronic acid', emoji: '💧' },
+            { id: 2, name: 'Clear Skin Clarifying', category: 'clarifying', price: 22.50, desc: '2% salicylic acid + green tea', emoji: '🌿' },
+            { id: 3, name: 'Calm Sensitive Facewash', category: 'soothing', price: 26.00, desc: 'Oat & aloe vera, fragrance-free', emoji: '🌸' },
+            { id: 4, name: 'Vitamin C Brightening', category: 'hydrating', price: 28.00, desc: 'With vitamin C & kakadu plum', emoji: '🍊' },
+            { id: 5, name: 'Charcoal Detox Facewash', category: 'clarifying', price: 21.00, desc: 'Activated charcoal + mint', emoji: '🖤' },
+            { id: 6, name: 'Rosewater Soft Cleanser', category: 'soothing', price: 23.50, desc: 'Rose distillate & glycerin', emoji: '🌹' }
+        ];
+
+        // ---------- CART (stored as object id: qty) ----------
+        let cart = JSON.parse(localStorage.getItem('glowcareCart')) || {};
+        function updateCartCount() {
+            const count = Object.values(cart).reduce((a, b) => a + b, 0);
+            document.getElementById('cartCount').textContent = count;
+        }
+
+        // ---------- RENDER PRODUCT GRID ----------
+        function renderProducts(containerId, filterCategory = 'all', showAll = true) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            let filtered = products;
+            if (filterCategory !== 'all') filtered = products.filter(p => p.category === filterCategory);
+            if (!showAll) filtered = filtered.slice(0, 4); // for featured
+            container.innerHTML = filtered.map(p => `
+                <div class="product-card" data-id="${p.id}">
+                    <div class="product-img" style="font-size:3.5rem;">${p.emoji}</div>
+                    <h3>${p.name}</h3>
+                    <div class="price">$${p.price.toFixed(2)}</div>
+                    <button class="btn-small add-to-cart" data-id="${p.id}">Add to cart</button>
+                </div>
+            `).join('');
+            // attach add-to-cart listeners
+            container.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const id = Number(btn.dataset.id);
+                    addToCart(id);
+                });
+            });
+            // product card click -> product detail (except button)
+            container.querySelectorAll('.product-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('add-to-cart')) return;
+                    const id = Number(card.dataset.id);
+                    showProductDetail(id);
+                });
+            });
+        }
+
+        // ---------- ADD TO CART ----------
+        function addToCart(id) {
+            cart[id] = (cart[id] || 0) + 1;
+            localStorage.setItem('glowcareCart', JSON.stringify(cart));
+            updateCartCount();
+            renderCart();
+            alert('Added to cart ✨');
+        }
+
+        // ---------- SHOW PRODUCT DETAIL PAGE ----------
+        function showProductDetail(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+            const detailDiv = document.getElementById('detailContent');
+            detailDiv.innerHTML = `
+                <div class="detail-container">
+                    <div class="detail-img">${product.emoji}</div>
+                    <div class="detail-info">
+                        <h2>${product.name}</h2>
+                        <p style="color:#3d6b62;">${product.desc}</p>
+                        <div class="price">$${product.price.toFixed(2)}</div>
+                        <p style="margin-bottom: 30px;">Gentle, effective, and perfect for daily use. Vegan & cruelty-free.</p>
+                        <button class="btn add-to-cart-detail" data-id="${product.id}">Add to Cart</button>
+                    </div>
+                </div>
+            `;
+            // switch to detail page
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('product-detail').classList.add('active');
+            // update active nav
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            document.querySelector('.nav-links a[data-page="products"]').classList.add('active');
+            // attach listener
+            document.querySelector('.add-to-cart-detail').addEventListener('click', (e) => {
+                addToCart(product.id);
+            });
+        }
+
+        // ---------- RENDER CART PAGE ----------
+        function renderCart() {
+            const container = document.getElementById('cartItemsContainer');
+            if (!container) return;
+            const entries = Object.entries(cart);
+            if (entries.length === 0) {
+                container.innerHTML = '<p style="margin: 30px 0;">Your cart is empty.</p>';
+                return;
+            }
+            let total = 0;
+            let rows = '';
+            entries.forEach(([id, qty]) => {
+                const p = products.find(pr => pr.id == id);
+                if (!p) return;
+                const subtotal = p.price * qty;
+                total += subtotal;
+                rows += `<tr>
+                    <td>${p.name}</td>
+                    <td>$${p.price.toFixed(2)}</td>
+                    <td>${qty}</td>
+                    <td>$${subtotal.toFixed(2)}</td>
+                    <td><button class="btn-small remove-item" data-id="${id}" style="width:auto;padding:6px 14px;">✕</button></td>
+                </tr>`;
+            });
+            container.innerHTML = `
+                <table class="cart-table">
+                    <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+                    <tbody>${rows}</tbody>
+                </table>
+                <div class="cart-summary">Total: $${total.toFixed(2)}</div>
+                <div style="text-align:right;"><button class="btn" id="checkoutBtn">Checkout</button></div>
+            `;
+            container.querySelectorAll('.remove-item').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.id;
+                    delete cart[id];
+                    localStorage.setItem('glowcareCart', JSON.stringify(cart));
+                    updateCartCount();
+                    renderCart();
+                });
+            });
+            document.getElementById('checkoutBtn')?.addEventListener('click', () => {
+                alert('Thank you! This is a demo checkout.');
+            });
+        }
+
+        // ---------- PAGE NAVIGATION ----------
+        function showPage(pageId) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            const page = document.getElementById(pageId);
+            if (page) page.classList.add('active');
+            // nav active
+            document.querySelectorAll('.nav-links a').forEach(a => {
+                a.classList.remove('active');
+                if (a.dataset.page === pageId) a.classList.add('active');
+            });
+            // if cart page, render cart
+            if (pageId === 'cart') renderCart();
+            // scroll top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ---------- FILTERS for products page ----------
+        function setupFilters() {
+            const filters = document.getElementById('productFilters');
+            if (!filters) return;
+            filters.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('category-chip')) return;
+                const filter = e.target.dataset.filter;
+                document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+                e.target.classList.add('active');
+                renderProducts('allProductsGrid', filter);
+            });
+        }
+
+        // ---------- INIT ----------
+        document.addEventListener('DOMContentLoaded', () => {
+            // render home featured
+            renderProducts('featuredProducts', 'all', false);
+            // render all products page
+            renderProducts('allProductsGrid', 'all');
+            updateCartCount();
+            renderCart();
+
+            // navigation links (main + footer + s

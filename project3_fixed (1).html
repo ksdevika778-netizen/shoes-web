@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StepStyle Shoes · cart demo</title>
+    <!-- Font Awesome for cart icon & controls -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* KEEPING EXISTING DESIGN (colors, fonts, spacing) – only added cart UI */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #f8f6f2;
+            padding: 2rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* header & cart icon */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            color: #2d2a24;
+        }
+
+        .logo span {
+            color: #b76e4b;
+            font-weight: 400;
+        }
+
+        .cart-icon-wrapper {
+            background: white;
+            padding: 0.75rem 1.25rem;
+            border-radius: 60px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            border: 1px solid #ede8e0;
+        }
+
+        .cart-icon-wrapper:hover {
+            background: #fefcf9;
+            border-color: #c9b6a8;
+        }
+
+        .cart-icon-wrapper i {
+            font-size: 1.4rem;
+            color: #5a4a3a;
+        }
+
+        .cart-count {
+            background: #b76e4b;
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            min-width: 24px;
+            height: 24px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 6px;
+            transition: all 0.15s;
+        }
+
+        /* product grid – unchanged style */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem 1.5rem 1.8rem;
+            box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.06);
+            transition: transform 0.15s ease, box-shadow 0.2s;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #f0eae4;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+            border-color: #e3d6cc;
+        }
+
+        .product-img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            background: #f5f2ed;
+            border-radius: 18px;
+            padding: 0.8rem;
+            margin-bottom: 1.2rem;
+            transition: all 0.2s;
+        }
+
+        .product-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #2d2a24;
+            margin-bottom: 0.35rem;
+        }
+
+        .product-price {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #b76e4b;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.3px;
+        }
+
+        .product-price::before {
+            content: "$";
+            font-size: 1rem;
+            font-weight: 500;
+            margin-right: 2px;
+        }
+
+        .add-btn {
+            background: #2d2a24;
+            color: white;
+            border: none;
+            border-radius: 40px;
+            padding: 0.85rem 1rem;
+            font-weight: 600;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: auto;
+            letter-spacing: 0.2px;
+            border: 1px solid #2d2a24;
+        }
+
+        .add-btn i {
+            font-size: 0.95rem;
+        }
+
+        .add-btn:hover {
+            background: #b76e4b;
+            border-color: #b76e4b;
+        }
+
+        /* --- CART MODAL / PANEL (new, but design matches) --- */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: flex-end;
+            z-index: 1000;
+            padding-right: 1.5rem;
+        }
+
+        .cart-overlay.active {
+            display: flex;
+        }
+
+        .cart-panel {
+            background: #fefcf9;
+            width: 100%;
+            max-width: 440px;
+            height: 90vh;
+            border-radius: 32px;
+            box-shadow: -10px 20px 40px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid #e8ddd2;
+            animation: slideIn 0.2s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(20px);
+                opacity: 0.7;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 1.8rem 0.8rem;
+            border-bottom: 1px solid #ede3da;
+        }
+
+        .cart-header h2 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #2d2a24;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.7rem;
+            cursor: pointer;
+            color: #7b6b5d;
+            transition: color 0.2s;
+            line-height: 1;
+            padding: 0 6px;
+        }
+
+        .close-cart:hover {
+            color: #b76e4b;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.2rem 1.8rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            background: white;
+            padding: 0.9rem 1rem;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            border: 1px solid #f0e4db;
+        }
+
+        .cart-item-img {
+            width: 65px;
+            height: 65px;
+            object-fit: contain;
+            background: #f5f0ea;
+            border-radius: 14px;
+            padding: 0.4rem;
+        }
+
+        .cart-item-info {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            color: #2d2a24;
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .cart-item-price {
+            font-weight: 500;
+            color: #b76e4b;
+            font-size: 0.95rem;
+        }
+
+        .cart-item-price::before {
+            content: "$";
+            font-size: 0.8rem;
+            margin-right: 1px;
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            margin-top: 0.2rem;
+        }
+
+        .qty-btn {
+            background: #f0e9e2;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1rem;
+            color: #3e342c;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.1s;
+        }
+
+        .qty-btn:hover {
+            background: #dacfc5;
+        }
+
+        .qty-value {
+            font-weight: 600;
+            min-width: 24px;
+            text-align: center;
+            color: #2d2a24;
+        }
+
+        .remove-item {
+            background: transparent;
+            border: none;
+            color: #b4a69b;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: color 0.2s;
+            padding: 0 4px;
+        }
+
+        .remove-item:hover {
+            color: #c84b31;
+        }
+
+        .cart-footer {
+            padding: 1.2rem 1.8rem 1.8rem;
+            border-top: 1px solid #ede3da;
+            background: #fefcf9;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 1.2rem;
+            color: #2d2a24;
+        }
+
+        .cart-total span:last-child {
+            color: #b76e4b;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: #2d2a24;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .checkout-btn:hover {
+            background: #b76e4b;
+        }
+
+        .empty-cart-message {
+            text-align: center;
+            color: #9a8b7e;
+            padding: 2rem 0;
+            font-size: 1.1rem;
+        }
+
+        /* toast notification */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2d2a24;
+            color: white;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            font-weight: 500;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            z-index: 2000;
+            opacity: 0;
+            transition: opacity 0.2s, bottom 0.2s;
+            pointer-events: none;
+            white-space: nowrap;
+        }
+
+        .toast.show {
+            opacity: 1;
+            bottom: 2.5rem;
+        }
+
+        /* small screens */
+        @media (max-width: 550px) {
+            body {
+                padding: 1.5rem 1rem;
+            }
+
+            .cart-panel {
+                max-width: 100%;
+                border-radius: 24px;
+            }
+
+            .cart-overlay {
+                padding-right: 0.5rem;
+            }
+
+            .cart-header h2 {
+                font-size: 1.3rem;
+            }
+
+            .cart-items {
+                padding: 1rem;
+            }
+
+            .cart-item {
+                padding: 0.7rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- HEADER with cart icon -->
+        <div class="header">
+            <div class="logo">
+                <h1>Step<span>Style</span> Shoes</h1>
+            </div>
+            <div class="cart-icon-wrapper" id="cartIconBtn">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+
+        <!-- PRODUCT GRID – unchanged images & names -->
+        <div class="product-grid" id="productGrid">
+            <!-- product 1 -->
+            <div class="product-card">
+                <img class="product-img"
+                    src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&auto=format&fit=crop&q=80"
+                    alt="Aero Runner">
+                <div class="product-name">Aero Runner</div>
+                <div class="product-price">129.99</div>
+                <button class="add-btn" data-id="1" data-name="Aero Runner" data-price="129.99"
+                    data-image="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=400&auto=format&fit=crop&q=80">
+                    <i class="fas fa-plus"></i> Add
+                </button>
+            </div>
+            <!-- product 2 -->
+            <div class="product-card">
+                <img class="product-img"
+                    src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=400&auto=format&fit=crop&q=80"
+                    alt="Cloud Walker">
+                <div class="product-name">Cloud Walker</div>
+                <div class="product-price">149.50</div>
+                <button class="add-btn" data-id="2" data-name="Cloud Walker" data-price="149.50"
+                    data-image="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=400&auto=format&fit=crop&q=80">
+                    <i class="fas fa-plus"></i> Add
+                </button>
+            </div>
+            <!-- product 3 -->
+            <div class="product-card">
+                <img class="product-img"
+                    src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400&auto=format&fit=crop&q=80"
+                    alt="Terra Trek">
+                <div class="product-name">Terra Trek</div>
+                <div class="product-price">189.00</div>
+                <button class="add-btn" data-id="3" data-name="Terra Trek" data-price="189.00"
+                    data-image="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400&auto=format&fit=crop&q=80">
+                    <i class="fas fa-plus"></i> Add
+                </button>
+            </div>
+            <!-- product 4 -->
+            <div class="product-card">
+                <img class="product-img"
+                    src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&auto=format&fit=crop&q=80"
+                    alt="Urban Glide">
+                <div class="product-name">Urban Glide</div>
+                <div class="product-price">99.99</div>
+                <button class="add-btn" data-id="4" data-name="Urban Glide" data-price="99.99"
+                    data-image="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400&auto=format&fit=crop&q=80">
+                    <i class="fas fa-plus"></i> Add
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CART OVERLAY / MODAL -->
+    <div class="cart-overlay" id="cartOverlay">
+        <div class="cart-panel">
+            <div class="cart-header">
+                <h2>Your Cart</h2>
+                <button class="close-cart" id="closeCartBtn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="cart-items" id="cartItemsContainer">
+                <!-- dynamic items will be injected here -->
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total</span>
+                    <span id="cartTotalPrice">$0.00</span>
+                </div>
+                <button class="checkout-btn" id="checkoutBtn">Proceed to Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- toast message -->
+    <div class="toast" id="toastMessage">Product added to cart successfully!</div>
+
+    <script>
+        (function () {
+            // ---------- CART STATE ----------
+            let cart = [];  // array of { id, name, price, image, quantity }
+
+            // DOM elements
+            const cartCountEl = document.getElementById('cartCount');
+            const cartItemsContainer = document.getElementById('cartItemsContainer');
+            const cartTotalPriceEl = document.getElementById('cartTotalPrice');
+            const cartOverlay = document.getElementById('cartOverlay');
+            const cartIconBtn = document.getElementById('cartIconBtn');
+            const closeCartBtn = document.getElementById('closeCartBtn');
+            const toastMessage = document.getElementById('toastMessage');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+
+            // ---------- UTILS ----------
+            // update cart icon count (total quantity)
+            function updateCartCount() {
+                const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+                cartCountEl.textContent = totalItems;
+            }
+
+            // calculate total price (number)
+            function calculateTotal() {
+                return cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            }
+
+            // format price to two decimals with $ sign
+            function formatPrice(value) {
+                return '$' + value.toFixed(2);
+            }
+
+            // show toast notification (confirmation message)
+            function showToast(message = 'Product added to cart successfully!') {
+                toastMessage.textContent = message;
+                toastMessage.classList.add('show');
+                setTimeout(() => {
+                    toastMessage.classList.remove('show');
+                }, 2000);
+            }
+
+            // ---------- RENDER CART UI ----------
+            function renderCart() {
+                // update count & total
+                updateCartCount();
+                const total = calculateTotal();
+                cartTotalPriceEl.textContent = formatPrice(total);
+
+                // if cart empty
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = `<div class="empty-cart-message"><i class="fas fa-shopping-bag" style="font-size: 2rem; opacity: 0.5; margin-bottom: 0.5rem; display: block;"></i>Your cart is empty</div>`;
+                    return;
+                }
+
+                // build items HTML
+                let itemsHtml = '';
+                cart.forEach(item => {
+                    itemsHtml += `
+                    <div class="cart-item" data-id="${item.id}">
+                        <img class="cart-item-img" src="${item.image}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <div class="cart-item-name">${item.name}</div>
+                            <div class="cart-item-price">${item.price.toFixed(2)}</div>
+                            <div class="cart-item-actions">
+                                <button class="qty-btn dec-qty" data-id="${item.id}">−</button>
+                                <span class="qty-value" id="qty-${item.id}">${item.quantity}</span>
+                                <button class="qty-btn inc-qty" data-id="${item.id}">+</button>
+                                <button class="remove-item" data-id="${item.id}"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                });
+                cartItemsContainer.innerHTML = itemsHtml;
+            }
+
+            // ---------- ADD TO CART ----------
+            function addToCart(product) {
+                // check if product already exists by id
+                const existing = cart.find(item => item.id === product.id);
+                if (existing) {
+                    existing.quantity += 1;
+                } else {
+                    cart.push({
+                        id: product.id,
+                        name: product.name,
+                        price: product.price,
+                        image: product.image,
+                        quantity: 1
+                    });
+                }
+                // update UI
+                renderCart();
+                showToast('Product added to cart successfully!');
+            }
+
+            // ---------- HANDLE QUANTITY CHANGE ----------
+            function increaseQuantity(id) {
+                const item = cart.find(i => i.id === id);
+                if (item) {
+                    item.quantity += 1;
+                    renderCart();
+                }
+            }
+
+            function decreaseQuantity(id) {
+                const item = cart.find(i => i.id === id);
+                if (item) {
+                    item.quantity -= 1;
+                    if (item.quantity <= 0) {
+                        // remove item if quantity becomes zero
+                        cart = cart.filter(i => i.id !== id);
+                    }
+                    renderCart();
+                }
+            }
+
+            function removeItem(id) {
+                cart = cart.filter(i => i.id !== id);
+                renderCart();
+            }
+
+            // ---------- EVENT LISTENERS ----------
+            // "Add" buttons on product cards
+            document.querySelectorAll('.add-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const id = Number(btn.dataset.id);
+                    const name = btn.dataset.name;
+                    const price = parseFloat(btn.dataset.price);
+                    const image = btn.dataset.image;
+                    addToCart({ id, name, price, image });
+                });
+            });
+
+            // open cart modal (click cart icon)
+            cartIconBtn.addEventListener('click', () => {
+                renderCart();  // ensure fresh data
+                cartOverlay.classList.add('active');
+            });
+
+            // close cart modal
+            closeCartBtn.addEventListener('click', () => {
+                cartOverlay.classList.remove('active');
+            });
+
+            // close by clicking outside panel (on overlay)
+            cartOverlay.addEventListener('click', (e) => {
+                if (e.target === cartOverlay) {
+                    cartOverlay.classList.remove('active');
+                }
+            });
+
+            // event delegation for dynamic cart items (increase / decrease / remove)
+            cartItemsContainer.addEventListener('click', (e) => {
+                const target = e.target.closest('button');
+                if (!target) return;
+
+                const id = Number(target.dataset.id);
+                if (isNaN(id)) return;
+
+                if (target.classList.contains('inc-qty')) {
+                    increaseQuantity(id);
+                } else if (target.classList.contains('dec-qty')) {
+                    decreaseQuantity(id);
+                } else if (target.classList.contains('remove-item')) {
+                    removeItem(id);
+                }
+            });
+
+            // optional checkout dummy
+            checkoutBtn.addEventListener('click', () => {
+                if (cart.length === 0) {
+                    showToast('Your cart is empty');
+                } else {
+                    showToast('Checkout demo – thank you!');
+                }
+            });
+
+            // initial render (cart count 0, empty cart view)
+            renderCart();
+
+            // Ensure the cart icon count is always up-to-date when overlay is closed
+            // but we already update on every render.
+        })();
+    </script>
+
+    <!-- note: product images are the same as original (unsplash shoe photos) -->
+</body>
+
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StepStyle Shoes · Product page</title>
+  <!-- Font Awesome 5 for icons (search, star, cart) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    /* ---------- GLOBAL RESET & TYPOGRAPHY ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #ffffff;           /* clean white background */
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #1e1e1e;
+      line-height: 1.5;
+      padding: 0 1.5rem;
+    }
+
+    /* subtle typography improvements */
+    h1, h2, h3, h4, p {
+      letter-spacing: -0.01em;
+    }
+
+    /* ---------- HEADER ---------- */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding: 1.5rem 0 1rem;
+      border-bottom: 1px solid #eaeaea;
+      margin-bottom: 0.75rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-icon {
+      font-size: 2rem;
+      color: #1e1e1e;
+      background: #f3f3f3;
+      width: 48px;
+      height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      transition: background 0.2s;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.6rem;
+      letter-spacing: -0.02em;
+      color: #111;
+    }
+    .logo-text span {
+      font-weight: 300;
+      color: #555;
+    }
+
+    /* navigation */
+    .nav-menu {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      color: #333;
+      transition: color 0.2s;
+      white-space: nowrap;
+    }
+    .nav-menu a:hover {
+      color: #000;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* search bar */
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: #f5f5f5;
+      border-radius: 40px;
+      padding: 0.4rem 0.4rem 0.4rem 1.2rem;
+      border: 1px solid #e0e0e0;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .search-bar:focus-within {
+      background: #fff;
+      border-color: #aaa;
+    }
+    .search-bar input {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 0.5rem 0.5rem 0;
+      font-size: 0.9rem;
+      width: 200px;
+      outline: none;
+      font-family: inherit;
+    }
+    .search-bar button {
+      background: #1e1e1e;
+      border: none;
+      border-radius: 40px;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .search-bar button:hover {
+      background: #3a3a3a;
+    }
+
+    /* ---------- BREADCRUMB ---------- */
+    .breadcrumb {
+      font-size: 0.85rem;
+      color: #666;
+      margin-bottom: 2rem;
+      padding: 0.25rem 0;
+    }
+    .breadcrumb a {
+      color: #666;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .breadcrumb a:hover {
+      color: #000;
+      text-decoration: underline;
+    }
+    .breadcrumb .sep {
+      margin: 0 0.6rem;
+      color: #b0b0b0;
+    }
+    .breadcrumb .current {
+      color: #1e1e1e;
+      font-weight: 500;
+    }
+
+    /* ---------- PRODUCT LAYOUT ---------- */
+    .product-page {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.5rem;
+      align-items: start;
+      margin: 0 0 4rem;
+    }
+
+    /* left side – image container */
+    .product-image-container {
+      background-color: #f9f9f9;
+      border-radius: 24px;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1 / 1;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.02);
+      border: 1px solid #f0f0f0;
+    }
+
+    .product-image-container img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 12px 20px rgba(0,0,0,0.08));
+      transition: transform 0.2s;
+    }
+    .product-image-container img:hover {
+      transform: scale(1.02);
+    }
+
+    /* right side – product info */
+    .product-info {
+      padding-top: 0.5rem;
+    }
+
+    .product-category {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #777;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .product-name {
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+      color: #111;
+    }
+
+    .product-price {
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #1e1e1e;
+      margin: 0.5rem 0 0.75rem;
+    }
+    .product-price .currency {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #555;
+      margin-right: 2px;
+    }
+
+    /* rating row */
+    .rating {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      color: #444;
+    }
+    .stars {
+      color: #f5b342;
+      letter-spacing: 2px;
+      font-size: 0.9rem;
+    }
+    .review-count {
+      color: #777;
+      font-size: 0.9rem;
+    }
+
+    /* availability */
+    .availability {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+      color: #2b7a4b;
+      font-weight: 500;
+    }
+    .availability i {
+      font-size: 1rem;
+    }
+    .in-stock-dot {
+      width: 10px;
+      height: 10px;
+      background: #2b7a4b;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    /* description */
+    .description {
+      color: #3e3e3e;
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 2rem;
+      border-top: 1px solid #ececec;
+      padding-top: 1.25rem;
+    }
+    .description p {
+      margin-bottom: 1rem;
+    }
+    .description ul {
+      list-style: none;
+      margin-top: 0.75rem;
+    }
+    .description li {
+      display: flex;
+      align-items: baseline;
+      gap: 0.6rem;
+      margin-bottom: 0.4rem;
+      color: #2e2e2e;
+    }
+    .description li i {
+      color: #1e1e1e;
+      font-size: 0.8rem;
+      width: 16px;
+      text-align: center;
+    }
+
+    /* size selection */
+    .size-section {
+      margin: 1.5rem 0 2rem;
+    }
+    .size-label {
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.8rem;
+    }
+    .size-label span:last-child {
+      font-weight: 400;
+      color: #777;
+      font-size: 0.85rem;
+      text-decoration: underline;
+      cursor: default;
+    }
+    .size-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .size-btn {
+      background: #fff;
+      border: 1.5px solid #e2e2e2;
+      padding: 0.6rem 1.2rem;
+      border-radius: 40px;
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: #222;
+      cursor: pointer;
+      transition: all 0.15s;
+      min-width: 60px;
+      text-align: center;
+      font-family: inherit;
+    }
+    .size-btn:hover {
+      border-color: #1e1e1e;
+      background: #f7f7f7;
+    }
+    .size-btn.selected {
+      border-color: #1e1e1e;
+      background: #1e1e1e;
+      color: white;
+    }
+    .size-btn.disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      border-color: #ddd;
+      background: #f5f5f5;
+      color: #999;
+      text-decoration: line-through;
+    }
+
+    /* add to cart */
+    .add-to-cart-btn {
+      background: #1e1e1e;
+      color: white;
+      border: none;
+      border-radius: 60px;
+      padding: 1rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 0.5rem;
+      font-family: inherit;
+      letter-spacing: -0.01em;
+    }
+    .add-to-cart-btn i {
+      font-size: 1.1rem;
+    }
+    .add-to-cart-btn:hover {
+      background: #2d2d2d;
+    }
+    .add-to-cart-btn:active {
+      transform: scale(0.98);
+    }
+
+    /* small note under button */
+    .delivery-note {
+      font-size: 0.8rem;
+      color: #777;
+      text-align: center;
+      margin-top: 1rem;
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 900px) {
+      .product-page {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-menu {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 1.2rem;
+      }
+      .search-bar {
+        width: 100%;
+      }
+      .search-bar input {
+        width: 100%;
+      }
+      .logo-area {
+        justify-content: center;
+      }
+      body {
+        padding: 0 1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-name {
+        font-size: 1.8rem;
+      }
+      .product-price {
+        font-size: 1.6rem;
+      }
+      .size-options {
+        gap: 0.5rem;
+      }
+      .size-btn {
+        padding: 0.5rem 0.9rem;
+        font-size: 0.85rem;
+        min-width: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER with logo, nav, search -->
+  <header class="header">
+    <div class="logo-area">
+      <div class="logo-icon">
+        <i class="fas fa-shoe-prints" style="font-size: 1.8rem; color: #1e1e1e;"></i>
+      </div>
+      <div class="logo-text">StepStyle <span>Shoes</span></div>
+    </div>
+
+    <nav class="nav-menu">
+      <a href="#">Men</a>
+      <a href="#">Women</a>
+      <a href="#">New Arrivals</a>
+      <a href="#">Sale</a>
+    </nav>
+
+    <div class="search-bar">
+      <input type="text" placeholder="Search shoes...">
+      <button type="submit" aria-label="Search">
+        <i class="fas fa-search"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- BREADCRUMB navigation -->
+  <div class="breadcrumb">
+    <a href="#">Home</a>
+    <span class="sep">/</span>
+    <a href="#">Shoes</a>
+    <span class="sep">/</span>
+    <a href="#">Running</a>
+    <span class="sep">/</span>
+    <span class="current">AeroStride Elite</span>
+  </div>
+
+  <!-- MAIN PRODUCT SECTION -->
+  <div class="product-page">
+    <!-- LEFT: large product image inside clean container -->
+    <div class="product-image-container">
+      <!-- Shoe illustration – clean vector style with drop shadow, using a detailed inline SVG to represent a running shoe -->
+      <svg width="340" height="340" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="StepStyle AeroStride Elite running shoe">
+        <!-- Sole -->
+        <path d="M70 215 C60 205, 58 195, 70 185 L110 170 L280 155 C310 152, 340 165, 345 190 C350 215, 320 228, 290 228 L140 228 C105 228, 80 225, 70 215 Z" fill="#2d2d2d" />
+        <path d="M72 210 C65 202, 66 192, 78 184 L116 170 L280 156 C308 153, 332 165, 336 188 C340 210, 315 222, 288 222 L142 222 C110 222, 82 218, 72 210 Z" fill="#3e3e3e" />
+        <!-- Midsole (white) -->
+        <path d="M70 185 C60 178, 58 168, 70 160 L110 148 L280 135 C310 132, 340 145, 345 170 C350 195, 320 205, 290 205 L140 205 C105 205, 80 198, 70 185 Z" fill="#f0f0f0" stroke="#d4d4d4" stroke-width="1.5" />
+        <!-- Upper body – main shoe shape -->
+        <path d="M78 160 C70 150, 70 135, 85 125 L130 105 C150 97, 170 95, 190 98 L250 108 C275 115, 295 130, 300 155 L300 170 C300 185, 285 195, 270 195 L120 195 C95 195, 82 180, 78 160 Z" fill="#1e1e1e" />
+        <!-- Toe cap (dark grey) -->
+        <path d="M260 130 C275 138, 288 150, 290 165 L290 175 C288 185, 278 190, 265 190 L250 188 L235 145 L260 130 Z" fill="#333333" />
+        <!-- Heel counter -->
+        <path d="M82 148 C76 138, 78 126, 90 118 L110 108 L122 122 L106 148 L82 148 Z" fill="#222222" />
+        <!-- Lace area / eyelets -->
+        <path d="M175 105 L190 100 L210 104 L230 112 L245 122 L235 132 L215 122 L195 114 L178 115 L168 122 L160 135 L152 128 L165 112 L175 105 Z" fill="#4a4a4a" />
+        <circle cx="195" cy="112" r="4" fill="#b0b0b0" />
+        <circle cx="213" cy="118" r="4" fill="#b0b0b0" />
+        <circle cx="229" cy="126" r="4" fill="#b0b0b0" />
+        <circle cx="241" cy="136" r="4" fill="#b0b0b0" />
+        <circle cx="180" cy="118" r="3" fill="#b0b0b0" />
+        <!-- Laces (white paths) -->
+        <path d="M188 108 L200 118 L215 112" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        <path d="M203 116 L218 125 L232 118" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        <path d="M218 124 L232 133 L243 127" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none" />
+        <!-- Brand accent swoosh -->
+        <path d="M150 165 C170 158, 220 140, 270 148 C285 150, 295 156, 296 163 C297 170, 288 175, 275 175 C250 175, 200 168, 150 178 L150 165 Z" fill="#d22e2e" opacity="0.9" />
+        <!-- Small logo mark -->
+        <circle cx="280" cy="160" r="6" fill="#1e1e1e" stroke="white" stroke-width="1.5" />
+        <text x="277" y="164" font-size="8" fill="white" font-weight="bold" font-family="Arial">S</text>
+      </svg>
+    </div>
+
+    <!-- RIGHT: product information -->
+    <div class="product-info">
+      <div class="product-category">Running / Performance</div>
+      <h1 class="product-name">AeroStride Elite</h1>
+
+      <!-- price -->
+      <div class="product-price"><span class="currency">$</span>189.99</div>
+
+      <!-- rating -->
+      <div class="rating">
+        <span class="stars">★★★★★</span>
+        <span class="review-count">4.8 · 126 reviews</span>
+      </div>
+
+      <!-- availability -->
+      <div class="availability">
+        <span class="in-stock-dot"></span>
+        <i class="fas fa-check-circle" style="color: #2b7a4b; font-size: 1rem;"></i>
+        <span>In stock – ships within 24h</span>
+      </div>
+
+      <!-- detailed description -->
+      <div class="description">
+        <p>The AeroStride Elite is engineered for runners who demand lightweight speed and responsive cushioning. A seamless knit upper wraps your foot in breathable support, while the carbon-infused plate delivers explosive energy return.</p>
+        <ul>
+          <li><i class="fas fa-feather-alt"></i> 8.2 oz (men's size 9)</li>
+          <li><i class="fas fa-wind"></i> Aerodynamic heel counter</li>
+          <li><i class="fas fa-shoe-prints"></i> Reactive foam midsole with 32mm stack</li>
+          <li><i class="fas fa-recycle"></i> Recycled materials in upper & laces</li>
+        </ul>
+        <p style="margin-top: 0.8rem;">Perfect for daily training, tempo runs, and race day. The StepStyle signature fit provides a secure midfoot lockdown without pressure points.</p>
+      </div>
+
+      <!-- size selection -->
+      <div class="size-section">
+        <div class="size-label">
+          <span>Select size (US)</span>
+          <span>Size guide</span>
+        </div>
+        <div class="size-options">
+          <button class="size-btn" data-size="7">7</button>
+          <button class="size-btn" data-size="7.5">7.5</button>
+          <button class="size-btn" data-size="8">8</button>
+          <button class="size-btn selected" data-size="8.5">8.5</button>
+          <button class="size-btn" data-size="9">9</button>
+          <button class="size-btn" data-size="9.5">9.5</button>
+          <button class="size-btn" data-size="10">10</button>
+          <button class="size-btn disabled" data-size="10.5" disabled>10.5</button>
+          <button class="size-btn disabled" data-size="11" disabled>11</button>
+        </div>
+      </div>
+
+      <!-- add to cart button -->
+      <button class="add-to-cart-btn" id="addToCartBtn">
+        <i class="fas fa-shopping-bag"></i> Add to Cart
+      </button>
+      <div class="delivery-note">
+        <i class="fas fa-truck"></i> Free shipping & 30-day returns
+      </div>
+    </div>
+  </div>
+
+  <!-- small script to handle size selection & button feedback (keeping functionality) -->
+  <script>
+    (function() {
+      // size selection logic
+      const sizeButtons = document.querySelectorAll('.size-btn:not(.disabled)');
+      sizeButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          // remove selected class from all size buttons
+          sizeButtons.forEach(b => b.classList.remove('selected'));
+          // add selected to clicked one
+          this.classList.add('selected');
+        });
+      });
+
+      // add to cart button feedback
+      const cartBtn = document.getElementById('addToCartBtn');
+      cartBtn.addEventListener('click', function() {
+        // find selected size
+        const selectedSize = document.querySelector('.size-btn.selected');
+        const sizeText = selectedSize ? selectedSize.getAttribute('data-size') : '8.5';
+        // show a temporary confirmation — maintain existing functionality
+        const originalText = cartBtn.innerHTML;
+        cartBtn.innerHTML = `<i class="fas fa-check-circle"></i> Added (size ${sizeText})`;
+        cartBtn.style.background = '#2b7a4b';
+        setTimeout(() => {
+          cartBtn.innerHTML = originalText;
+          cartBtn.style.background = '#1e1e1e';
+        }, 2000);
+      });
+
+      // prevent disabled buttons from being clicked (already disabled attribute)
+      // but also add visual feedback
+    })();
+  </script>
+</body>
+</html>
